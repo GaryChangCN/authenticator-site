@@ -1,0 +1,102 @@
+:root {
+  color-scheme: light;
+  --paper: #e7eef6;
+  --ink: #23334d;
+  --muted: #506483;
+  --shadow: #9baeca91;
+  --light: #ffffffed;
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+body, h1, p { margin: 0 }
+body { min-height: 100vh; min-height: 100svh; display: grid; align-items: center }
+main {
+  width: min(1140px, 90vw);
+  margin: 0 auto;
+  padding: clamp(42px, 6vh, 86px) 0;
+  display: grid;
+  grid-template-areas: "title phone" "features phone" "download phone";
+  grid-template-columns: 47% 43%;
+  justify-content: space-between;
+  align-items: center;
+}
+header { grid-area: title; display: flex; gap: clamp(20px, 2vw, 32px); align-items: center; align-self: end }
+.dial {
+  display: block;
+  width: clamp(78px, 8.1vw, 108px);
+  height: auto;
+  border-radius: 50%;
+  box-shadow: -9px -10px 21px var(--light), 10px 13px 23px var(--shadow);
+}
+h1 { font-size: clamp(2rem, 3.4vw, 3rem); letter-spacing: .015em; line-height: 1.16 }
+h1 span { font-size: .7em; letter-spacing: -.035em; font-weight: 600 }
+header p { margin-top: .65em; color: var(--muted); font-size: clamp(.96rem, 1.4vw, 1.14rem) }
+.phone {
+  position: relative;
+  grid-area: phone;
+  width: min(100%, max(375px, 55svh));
+  justify-self: center;
+  aspect-ratio: 1360 / 1920;
+  filter: drop-shadow(5px 11px 10px #4e67882e) drop-shadow(15px 28px 23px #50658430);
+}
+.phone::after { content:""; position:absolute; inset:0; background: center / contain no-repeat url("assets/phone.svg") }
+#screen {
+  position: absolute; left:3.529412%; top:1.875%; width:92.941176%; height:96.25%;
+  border-radius:6.962% / 4.762%; box-shadow:0 0 0 1px #14171b;
+}
+section { grid-area: features; display: grid; gap: 12px; margin: 36px 0 28px }
+button {
+  display: flex; align-items: center; gap: 24px; border: 0; border-radius: 22px;
+  padding: 13px 20px; color: var(--muted); background: transparent;
+  text-align: left; font: inherit; font-size: .99rem; cursor: pointer;
+}
+strong { display: block; font-size: 1.25rem; color: var(--ink); line-height: 1.4; margin-bottom: 4px }
+.key {
+  display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 17px;
+  background: linear-gradient(145deg,#edf4fb,#e4ecf5);
+  box-shadow: inset 1px 1px 1px var(--light), inset -1px -1px 1px #c3d1e1,
+    5px 6px 12px var(--shadow), -5px -6px 12px var(--light);
+}
+svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+button[aria-pressed="true"] {
+  background: #e4ecf6;
+  box-shadow: inset 5px 6px 11px #a9bad27d, inset -5px -5px 10px var(--light);
+}
+button[aria-pressed="true"] .key {
+  color: #fff;
+  background: repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 3px), linear-gradient(145deg,#ff8a5d,#ec512d 55%,#c9311f);
+  box-shadow: 0 0 0 3px #ecf3fa, inset 1px 1px 2px #fff2, inset -1px -2px 2px #832b2388,
+    3px 5px 10px #89422e59, -3px -4px 10px white;
+}
+button:focus-visible { outline: 2px solid #37547b; outline-offset: 4px }
+footer { grid-area: download; align-self: start; margin-left: 20px; font-size: .96rem; color: var(--muted) }
+@media (hover: hover) {
+  button[aria-pressed="false"]:hover .key { transform: translateY(-2px); color: #263b59 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .key { transition: transform .15s, box-shadow .18s }
+}
+@media (max-width: 1000px) {
+  main { grid-template-columns: 50% 44% }
+  button { gap: 17px; padding: 12px 15px; font-size: .93rem }
+  .key { width: 48px; height: 48px; border-radius: 15px }
+  strong { font-size: 1.14rem }
+  footer { margin-left: 15px }
+}
+@media (max-width: 760px) {
+  main {
+    max-width: 480px; width: calc(100% - 36px); padding: 32px 0;
+    grid-template-areas: "title" "phone" "features" "download"; grid-template-columns: minmax(0,1fr);
+  }
+  header { justify-content: center; gap: 16px }
+  .dial { width: clamp(55px, 17vw, 76px) }
+  h1 { font-size: clamp(1.45rem, 7.8vw, 2.2rem) }
+  header p { font-size: clamp(.78rem, 3.6vw, 1rem); margin-top: 5px }
+  .phone { width: min(83%, 36svh, 315px); margin: 34px auto 30px }
+  section { gap: 8px; margin: 0 0 22px }
+  button { gap: 16px; padding: 12px 14px; font-size: .9rem }
+  strong { font-size: 1.1rem }
+  footer { text-align: center; margin: 0; font-size: .88rem }
+}
