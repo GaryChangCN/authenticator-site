@@ -6,11 +6,31 @@
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#e7eef6">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="时钥 Authenticator 是为 HarmonyOS 设计的两步验证应用。离线生成一次性验证码，支持华为云空间加密同步、账号迁移和应用锁。">
-  <title>时钥 Authenticator · 鸿蒙两步验证</title>
+  <title>时钥 Authenticator · 鸿蒙身份验证器与两步验证（2FA）</title>
+  <meta name="description" content="时钥 Authenticator 是鸿蒙手机和平板上的身份验证器。离线生成 TOTP 动态验证码，支持华为云空间同步、换机恢复和从 Google Authenticator 导入账号。前往华为应用市场免费下载。">
+  <meta property="og:title" content="时钥 Authenticator · 鸿蒙身份验证器">
+  <meta property="og:description" content="离线生成动态验证码。开启华为云空间同步，换机后用同一华为账号恢复。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://authenticator.garychang.cn/">
+  <meta property="og:image" content="https://authenticator.garychang.cn/assets/dial.png">
   <link rel="canonical" href="https://authenticator.garychang.cn/">
   <link rel="icon" type="image/png" href="assets/dial.png">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MobileApplication",
+      "name": "时钥 Authenticator",
+      "url": "https://authenticator.garychang.cn/",
+      "image": "https://authenticator.garychang.cn/assets/dial.png",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "HarmonyOS 6.1.0+",
+      "inLanguage": "zh-CN",
+      "description": "鸿蒙两步验证应用，支持离线生成 TOTP 动态验证码、华为云空间同步和账号迁移。",
+      "installUrl": "https://appgallery.huawei.com/app/detail?id=cn.garychang.authenticator&channelId=SHARE&source=appshare",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+    }
+  </script>
   <script defer src="preview.js"></script>
 </head>
 <body>
@@ -19,31 +39,45 @@
       <img class="dial" src="assets/dial.png" width="96" height="96" alt="">
       <div>
         <h1>时钥 <span lang="en">Authenticator</span></h1>
-        <p>为 HarmonyOS 设计的两步验证应用</p>
+        <p>为 HarmonyOS 设计的身份验证器</p>
       </div>
     </header>
+    <div class="download">
+      <a class="store" href="https://appgallery.huawei.com/app/detail?id=cn.garychang.authenticator&amp;channelId=SHARE&amp;source=appshare">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        在华为应用市场下载
+      </a>
+      <details class="scan">
+        <summary aria-label="手机扫码下载" title="手机扫码下载">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 14h2v2h-2zM20 14h1v3m-7 3v1h3m3-1h1v1h-1z"/></svg>
+        </summary>
+        <figure>
+          <img src="assets/appgallery.svg" width="196" height="196" alt="时钥在华为应用市场的下载二维码">
+          <figcaption>手机扫码下载时钥</figcaption>
+        </figure>
+      </details>
+    </div>
     <div class="phone" id="preview">
       <img id="screen" src="assets/home.jpg" width="1264" height="1848" fetchpriority="high" alt="时钥首页的示例验证码与倒计时">
     </div>
     <section aria-label="功能预览">
       <button type="button" data-image="home" data-alt="时钥首页的示例验证码与倒计时" aria-controls="preview" aria-pressed="true">
         <span class="key"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 6.5V12l3.7 2.25"/></svg></span>
-        <span><strong>离线生成验证码</strong>无需联网，轻点即可复制一次性验证码。</span>
+        <span><strong>离线生成动态验证码</strong>两步验证时，轻点账号即可复制 TOTP 验证码。</span>
       </button>
       <button type="button" data-image="settings" data-alt="设置中的同步与备份入口" aria-controls="preview" aria-pressed="false">
         <span class="key"><svg viewBox="0 0 24 24"><path d="M8 18.5h9a4.5 4.5 0 0 0 .5-9A6.4 6.4 0 0 0 5 10a4.3 4.3 0 0 0 3 8.5Z"/><path d="M9 13l3-3 3 3M12 10v6"/></svg></span>
-        <span><strong>华为云空间同步</strong>在系统云空间开启时钥，换机后用同一华为账号自动恢复已同步的账号。</span>
+        <span><strong>华为云空间同步</strong>开启后，换机登录同一华为账号即可自动恢复。</span>
       </button>
       <button type="button" data-image="import" data-alt="从其他验证器导入账号的方式" aria-controls="preview" aria-pressed="false">
         <span class="key"><svg viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3M3 16v3q0 2 2 2h3m8 0h3q2 0 2-2v-3M4 12h16M8 8h2m4 8h2"/></svg></span>
-        <span><strong>迁移账号</strong>支持 Google Authenticator 导入和二维码导出。</span>
+        <span><strong>迁移账号</strong>支持从 Google Authenticator 批量导入，也能用二维码导出。</span>
       </button>
       <button type="button" data-image="locked" data-alt="时钥的应用解锁界面" aria-controls="preview" aria-pressed="false">
         <span class="key"><svg viewBox="0 0 24 24"><rect x="4.7" y="10" width="14.6" height="11" rx="2.6"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg></span>
         <span><strong>应用锁</strong>用人脸、指纹或锁屏密码解锁时钥。</span>
       </button>
     </section>
-    <footer>上架后可在华为应用市场下载</footer>
   </main>
 </body>
 </html>

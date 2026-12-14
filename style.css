@@ -17,7 +17,7 @@ main {
   margin: 0 auto;
   padding: clamp(42px, 6vh, 86px) 0;
   display: grid;
-  grid-template-areas: "title phone" "features phone" "download phone";
+  grid-template-areas: "title phone" "download phone" "features phone";
   grid-template-columns: 47% 43%;
   justify-content: space-between;
   align-items: center;
@@ -46,7 +46,7 @@ header p { margin-top: .65em; color: var(--muted); font-size: clamp(.96rem, 1.4v
   position: absolute; left:3.529412%; top:1.875%; width:92.941176%; height:96.25%;
   border-radius:6.962% / 4.762%; box-shadow:0 0 0 1px #14171b;
 }
-section { grid-area: features; display: grid; gap: 12px; margin: 36px 0 28px }
+section { grid-area: features; display: grid; gap: 12px; align-self: start }
 button {
   display: flex; align-items: center; gap: 24px; border: 0; border-radius: 22px;
   padding: 13px 20px; color: var(--muted); background: transparent;
@@ -70,33 +70,63 @@ button[aria-pressed="true"] .key {
   box-shadow: 0 0 0 3px #ecf3fa, inset 1px 1px 2px #fff2, inset -1px -2px 2px #832b2388,
     3px 5px 10px #89422e59, -3px -4px 10px white;
 }
-button:focus-visible { outline: 2px solid #37547b; outline-offset: 4px }
-footer { grid-area: download; align-self: start; margin-left: 20px; font-size: .96rem; color: var(--muted) }
+:focus-visible { outline: 2px solid #37547b; outline-offset: 4px }
+.download { grid-area: download; position: relative; z-index: 1; display: flex; gap: 18px; margin: 32px 0 36px }
+.store, summary {
+  display: flex; align-items: center; justify-content: center; min-height: 56px;
+  color: var(--ink); cursor: pointer; text-decoration: none; border-radius: 18px;
+  background: linear-gradient(145deg, #edf4fb, #e4ecf5);
+  box-shadow: inset 1px 1px 1px white, inset -1px -1px 1px #c3d1e1,
+    6px 7px 14px var(--shadow), -6px -7px 14px var(--light);
+}
+.store { gap: 13px; padding: 8px 25px 8px 14px; font-size: 1.06rem; font-weight: 600 }
+.store svg {
+  width: 36px; height: 36px; padding: 7px; color: white; stroke-width: 2;
+  border-radius: 11px; background: linear-gradient(145deg,#ff895b,#eb502d 55%,#c9311f);
+  box-shadow: 0 0 0 2px #f4f8ff, inset 1px 1px 2px #fff4, inset -1px -2px 2px #832b2388, 2px 3px 6px #89422e50;
+}
+.store:active, .scan[open] summary {
+  background: #e4ecf6; box-shadow: inset 4px 5px 9px #a9bad283, inset -4px -4px 9px var(--light);
+}
+.scan { position: relative }
+summary { width: 56px; list-style: none; color: var(--muted) }
+summary::-webkit-details-marker { display: none }
+.scan figure {
+  position: absolute; left: 50%; transform: translateX(-50%); margin: 14px 0 0;
+  padding: 12px; background: var(--paper); border-radius: 22px;
+  box-shadow: inset 1px 1px 1px white, 5px 12px 34px #465e8059; text-align: center;
+}
+.scan img { display: block; border-radius: 12px }
+.scan figcaption { margin-top: 10px; font-size: .92rem }
 @media (hover: hover) {
   button[aria-pressed="false"]:hover .key { transform: translateY(-2px); color: #263b59 }
+  .store:hover, summary:hover { transform: translateY(-2px); color: #37547b }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .key { transition: transform .15s, box-shadow .18s }
+  .key, .store, summary { transition: transform .15s, box-shadow .18s }
 }
 @media (max-width: 1000px) {
   main { grid-template-columns: 50% 44% }
   button { gap: 17px; padding: 12px 15px; font-size: .93rem }
   .key { width: 48px; height: 48px; border-radius: 15px }
   strong { font-size: 1.14rem }
-  footer { margin-left: 15px }
+  .download { margin: 26px 0 30px }
 }
 @media (max-width: 760px) {
   main {
     max-width: 480px; width: calc(100% - 36px); padding: 32px 0;
-    grid-template-areas: "title" "phone" "features" "download"; grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "title" "download" "phone" "features"; grid-template-columns: minmax(0,1fr);
   }
   header { justify-content: center; gap: 16px }
   .dial { width: clamp(55px, 17vw, 76px) }
   h1 { font-size: clamp(1.45rem, 7.8vw, 2.2rem) }
   header p { font-size: clamp(.78rem, 3.6vw, 1rem); margin-top: 5px }
-  .phone { width: min(83%, clamp(220px, 36svh, 315px)); margin: 34px auto 30px; scroll-margin-top: 20px }
-  section { gap: 8px; margin: 0 0 22px }
+  .download { justify-content: center; margin: 24px 0 0 }
+  .store { min-height: 50px; font-size: 1rem; padding: 8px 22px 8px 12px }
+  .store svg { width: 32px; height: 32px; padding: 6px }
+  .scan { display: none }
+  .phone { width: min(83%, clamp(220px, 36svh, 315px)); margin: 32px auto 30px; scroll-margin-top: 20px }
+  section { gap: 8px }
   button { gap: 16px; padding: 12px 14px; font-size: .9rem }
   strong { font-size: 1.1rem }
-  footer { text-align: center; margin: 0; font-size: .88rem }
 }

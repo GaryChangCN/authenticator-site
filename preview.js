@@ -1,6 +1,16 @@
 const screenImage = document.querySelector('#screen')
 const buttons = document.querySelectorAll('button[data-image]')
 const previews = new Map()
+const scan = document.querySelector('.scan')
+document.addEventListener('click', event => {
+  if (!scan.contains(event.target)) scan.open = false
+})
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && scan.open) {
+    scan.open = false
+    scan.querySelector('summary').focus()
+  }
+})
 for (const button of buttons) {
   const image = new Image()
   image.src = 'assets/' + button.dataset.image + '.jpg'
